@@ -22,7 +22,7 @@
 &partitions {
 	partition@600000 {
 		label = "ubi";
-		reg = <0x600000 0x7000000>;
+		reg = <0x600000 0x1ea00000>;
 	};
 
 	partition@7600000 {
