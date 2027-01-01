@@ -37,7 +37,7 @@ fail() { printf '\n\033[1;31m[ERROR]\033[0m %s\n' "$*" >&2; exit 1; }
 
 [ "$(id -u)" -ne 0 ] || fail "请不要用 root 运行本脚本；请用普通用户运行，安装依赖时脚本会自动调用 sudo。"
 [ -f "$ROOT/rules.mk" ] && [ -f "$ROOT/scripts/feeds" ] || fail "请在 immortalwrt-25.12 分支的源码根目录中运行本脚本。"
-[ -f "$CONFIG_FILE" ] || fail "找不到配置文件: $CONFIG_FILE（请确认在 immortalwrt-25.12 分支）。"
+[ -f "$ROOT/defconfig/ax3000t-512m-mtkuboot.config" ] || fail "找不到配置文件: $CONFIG_FILE（请确认在 immortalwrt-25.12 分支）。"
 
 case "$ROOT" in
   *" "*) fail "源码路径不能包含空格: $ROOT" ;;
@@ -107,6 +107,9 @@ for key in \
   CONFIG_PACKAGE_kmod-mediatek_hnat \
   CONFIG_PACKAGE_mtwifi-cfg-ucode \
   CONFIG_PACKAGE_luci-app-mtwifi-cfg \
+  CONFIG_PACKAGE_luci-theme-argon \
+  CONFIG_PACKAGE_luci-i18n-argon-config-zh-cn \
+  CONFIG_PACKAGE_luci-i18n-base-zh-cn \
   CONFIG_PACKAGE_luci-app-store \
   CONFIG_PACKAGE_luci-compat \
   CONFIG_PACKAGE_luci-lib-taskd \
