@@ -107,12 +107,16 @@ for key in \
   CONFIG_PACKAGE_kmod-mediatek_hnat \
   CONFIG_PACKAGE_mtwifi-cfg-ucode \
   CONFIG_PACKAGE_luci-app-mtwifi-cfg \
+  CONFIG_PACKAGE_luci-app-store \
+  CONFIG_PACKAGE_luci-compat \
+  CONFIG_PACKAGE_luci-lib-taskd \
+  CONFIG_PACKAGE_taskd \
   CONFIG_MTK_FIRST_IF_MT7981 \
   CONFIG_MTK_SECOND_IF_NONE \
   CONFIG_MTK_THIRD_IF_NONE \
   CONFIG_MTK_FIRST_IF_EEPROM_FLASH \
   CONFIG_MTK_MT_WIFI_MT7981_20261117; do
-  grep -q "^${key}=y$" .config || fail "关键配置未生效: $key=y（请保持 defconfig/ax3000t-512m-mtkuboot.config 原样）"
+  grep -q "^${key}=y$" .config || fail "关键配置未生效: $key=y（请保持 defconfig/ax3000t-512m-mtkuboot.config 原样，并确认 istore feed 已成功更新）"
 done
 log "关键配置校验通过"
 
