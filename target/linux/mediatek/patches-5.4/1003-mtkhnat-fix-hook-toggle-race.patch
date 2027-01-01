@@ -1,0 +1,38 @@
+--- a/drivers/net/ethernet/mediatek/mtk_hnat/hnat.c
++++ b/drivers/net/ethernet/mediatek/mtk_hnat/hnat.c
+@@ -586,7 +586,12 @@
+ 		return -1;
+ 
+ 	ppe_del_entry_by_mac = entry_delete_by_mac;
+-	hook_toggle = 1;
++
++	/* Packets that passed before the pre-routing hooks were live must not
++	 * be bound by the post-routing hooks; let them drain first.
++	 */
++	synchronize_net();
++	WRITE_ONCE(hook_toggle, 1);
+ 
+ 	return 0;
+ }
+@@ -596,9 +601,13 @@
+ 	int i, hash_index;
+ 	struct foe_entry *entry;
+ 
++	WRITE_ONCE(hook_toggle, 0);
+ 	ra_sw_nat_hook_tx = NULL;
+ 	ra_sw_nat_hook_rx = NULL;
+ 	hnat_unregister_nf_hooks();
++
++	/* Wait for in-flight binds to finish before flushing BIND entries. */
++	synchronize_net();
+ 
+ 	for (i = 0; i < CFG_PPE_NUM; i++) {
+ 		cr_set_field(hnat_priv->ppe_base[i] + PPE_TB_CFG,
+@@ -619,7 +628,6 @@
+ 
+ 	mod_timer(&hnat_priv->hnat_sma_build_entry_timer, jiffies + 3 * HZ);
+ 	ppe_del_entry_by_mac = NULL;
+-	hook_toggle = 0;
+ 
+ 	return 0;
+ }
