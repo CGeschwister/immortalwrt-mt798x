@@ -171,6 +171,7 @@ return view.extend({
 		if (features.hasMEDIATEKHNAT) o.value('mediatek_hnat', _('MediaTek HNAT'));
 
 		o.default = 'disabled';
+		o.rmempty = false;
 
 		const descMap = {
 			'flow_offloading': _('Software based offloading for routing/NAT.'),
