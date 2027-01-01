@@ -1,3 +1,16 @@
+> [!IMPORTANT]
+> **本仓库默认分支 `openwrt-21.02` 是旧版源码（旧 hanwckf 21.02 方案）。**
+>
+> 如果你的设备是 **小米 AX3000T V1（已硬改 512MB NAND + 512MB 内存，使用 hanwckf MTK U-Boot）**，并且想编译 **ImmortalWrt 25.12 最新版 + MTK 闭源 Wi-Fi 驱动 + 默认插件**，请使用 **[`immortalwrt-25.12` 分支的详细教程](https://github.com/CGeschwister/immortalwrt-mt798x/tree/immortalwrt-25.12)**：
+>
+> ```bash
+> git clone --depth=1 -b immortalwrt-25.12 https://github.com/CGeschwister/immortalwrt-mt798x.git
+> cd immortalwrt-mt798x
+> bash scripts/build-ax3000t-512m.sh
+> ```
+>
+> 该分支已内置 512MB 内存/512MB NAND UBI 分区/镜像大小适配、MTK 闭源 Wi-Fi 配置和一键编译脚本，按 README 操作即可直接编译。
+
 <img src="https://avatars.githubusercontent.com/u/53193414?s=200&v=4" alt="logo" width="200" height="200" align="right">
 
 # Project ImmortalWrt
@@ -84,8 +97,8 @@ For a list of supported devices see the [OpenWrt Hardware Database](https://open
   - [Technical Reference](https://openwrt.org/docs/techref/start)
 
   ### Support Community
-  - Support Chat: group [@ctcgfw_openwrt_discuss](https://t.me/ctcgfw_openwrt_discuss) on [Telegram](https://telegram.org/).
-  - Support Chat: group [#immortalwrt](https://matrix.to/#/#immortalwrt:matrix.org) on [Matrix](https://matrix.org/).
+  - Support Chat: group [@ctcgfw_openwrt_discuss](https://t.me/ctcgfw_openwrt_discuss) on [Telegram](https://t.me/telegram).
+  - Support Chat: group [#immortalwrt](https://matrix.to/#/#immortalwrt:matrix.org) on [Matrix](https://matrix.org).
 
 ## License
 ImmortalWrt is licensed under [GPL-2.0-only](https://spdx.org/licenses/GPL-2.0-only.html).
